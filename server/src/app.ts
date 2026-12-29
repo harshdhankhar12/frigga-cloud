@@ -9,8 +9,13 @@ import { projectsRouter } from './modules/projects/projects.routes.js';
 
 export function createApp(): express.Express {
   const app = express();
+  const helmetMiddleware = (
+    typeof helmet === 'function'
+      ? helmet
+      : (helmet as unknown as { default: () => express.RequestHandler }).default
+  ) as () => express.RequestHandler;
 
-  app.use(helmet());
+  app.use(helmetMiddleware());
   app.use(
     cors({
       origin: env.CLIENT_ORIGIN,

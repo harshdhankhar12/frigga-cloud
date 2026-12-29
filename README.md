@@ -160,3 +160,21 @@ During development in VS Code, the **Code0 (`frigga.code0`)** extension was used
    * **How Code0 helped:** Helped unify `ZodError`, `AppError`, and Mongoose validation/cast errors into a single `errorHandler` middleware and typed Axios error extractor on the client.
    * **What I independently verified:** Ran Supertest integration checks in `server/src/__tests__/app.test.ts` verifying `400`, `401`, and `404` JSON payloads.
    * **Outcome:** Consistent API error responses across every endpoint and form.
+
+---
+
+## Screenshots (Code0 / CodeZero Development & Verification)
+
+### 1. Mongoose Schema & Duplicate-Key (`11000`) Review
+![Code0 Schema Index Review](client/public/screenshots/01-code0-schema-index-review.png)
+
+### 2. `.env` Parser Edge-Case Verification (`parseEnvText`)
+![Code0 Env Parser Check](client/public/screenshots/02-code0-env-parser-check.png)
+![Code0 Env Parser Conclusion](client/public/screenshots/03-code0-env-parser-conclusion.png)
+
+### 3. Config Drift & Secret Masking Review (`computeEnvironmentDrift`)
+![Code0 Drift Masking Review](client/public/screenshots/04-code0-drift-masking-review.png)
+
+### 4. Vitest + Supertest API Test Suite Review (`app.test.ts`)
+![Code0 API Tests Review](client/public/screenshots/05-code0-api-tests-review.png)
+![Code0 API Tests Summary](client/public/screenshots/06-code0-api-tests-summary.png)

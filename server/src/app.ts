@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import { connectDatabase } from './config/db.js';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { authRouter } from './modules/auth/auth.routes.js';
@@ -35,6 +36,19 @@ export function createApp(): express.Express {
     });
   });
 
+  app.use('/api', async (_req, _res, next) => {
+    if (env.NODE_ENV === 'test') {
+      next();
+      return;
+    }
+    try {
+      await connectDatabase();
+      next();
+    } catch (error) {
+      next(error);
+    }
+  });
+
   app.use('/api/auth', authRouter);
   app.use('/api/projects', projectsRouter);
   app.use('/api/projects/:projectId', envRouter);
@@ -44,3 +58,7 @@ export function createApp(): express.Express {
 
   return app;
 }
+
+const app = createApp();
+
+export default app;
